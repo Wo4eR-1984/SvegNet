@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#1a73e8">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="МояСоцСеть">
+    
+    <!-- iOS Icons -->
+    <link rel="apple-touch-icon" href="/static/icons/icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="/static/icons/icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/static/icons/icon-180x180.png">
+    <link rel="apple-touch-icon" sizes="167x167" href="/static/icons/icon-167x167.png">
+    
+    <!-- Splash Screen для iOS -->
+    <link rel="apple-touch-startup-image" href="/static/icons/icon-512x512.png">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/static/manifest.json">
+    
+    <!-- Tile для Windows -->
+    <meta name="msapplication-TileColor" content="#1a73e8">
+    <meta name="msapplication-TileImage" content="/static/icons/icon-144x144.png">
+    
+    <title>{% block title %}МояСоцСеть{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    
+    <style>
+        /* Стили для PWA */
+        @media (display-mode: standalone) {
+            /* Стили когда приложение запущено как PWA */
+            .navbar {
+                padding-top: env(safe-area-inset-top);
+            }
+            
+            body {
+                padding-bottom: env(safe-area-inset-bottom);
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <a href="{{ url_for('index') }}">🌐 МояСоцСеть</a>
+        </div>
+        <div class="nav-links">
+            <a href="{{ url_for('index') }}">🏠 Лента</a>
+            <a href="{{ url_for('users_list') }}">👥 Пользователи</a>
+            {% if current_user.is_authenticated %}
+                <a href="{{ url_for('profile', username=current_user.username) }}">👤 {{ current_user.username }}</a>
+                <a href="{{ url_for('messages_list') }}">💬 Сообщения</a>
+                <a href="#" onclick="showLogoutModal(event)" style="color: #e74c3c;">🚪 Выйти</a>
+            {% else %}
+                <a href="{{ url_for('login') }}">🔑 Войти</a>
+                <a href="{{ url_for('register') }}">📝 Регистрация</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <div class="container">
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        
+        {% block content %}{% endblock %}
+    </div>
+
+    <!-- Кнопка установки PWA -->
+    <div id="pwaInstallPrompt" style="display: none; position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: white; border-radius: 16px; padding: 16px 24px; box-shadow: 0 8px 25px rgba(0,0,0,0.2); z-index: 10000; text-align: center; max-width: 90%; animation: slideUp 0.3s ease;">
+        <p style="margin: 0 0 12px 0; color: #333; font-weight: 600;">📱 Установите приложение</p>
+        <p style="margin: 0 0 16px 0; color: #666; font-size: 14px;">Добавьте на главный экран для быстрого доступа</p>
+        <button onclick="installPWA()" style="padding: 10px 25px; background: #1a73e8; color: white; border: none; border-radius: 25px; cursor: pointer; font-size: 14px; font-weight: 500;">Установить</button>
+        <button onclick="closeInstallPrompt()" style="padding: 10px 25px; background: #f0f0f0; color: #333; border: none; border-radius: 25px; cursor: pointer; font-size: 14px; margin-left: 8px;">Позже</button>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        // ============================================
+        // PWA - Регистрация Service Worker
+        // ============================================
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                navigator.serviceWorker.register('/static/service-worker.js')
+                    .then(function(registration) {
+                        console.log('[PWA] Service Worker registered:', registration.scope);
+                        
+                        // Проверяем обновления
+                        registration.addEventListener('updatefound', function() {
+                            console.log('[PWA] Update found');
+                        });
+                    })
+                    .catch(function(error) {
+                        console.error('[PWA] Service Worker registration failed:', error);
+                    });
+            });
+        }
+
+        // ============================================
+        // PWA - Кнопка установки
+        // ============================================
+        var deferredPrompt;
+        
+        window.addEventListener('beforeinstallprompt', function(e) {
+            // Предотвращаем автоматический показ диалога
+            e.preventDefault();
+            // Сохраняем событие
+            deferredPrompt = e;
+            // Показываем нашу кнопку установки
+            setTimeout(function() {
+                document.getElementById('pwaInstallPrompt').style.display = 'block';
+            }, 3000);
+        });
+        
+        function installPWA() {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then(function(choiceResult) {
+                    console.log('[PWA] User choice:', choiceResult.outcome);
+                    deferredPrompt = null;
+                    document.getElementById('pwaInstallPrompt').style.display = 'none';
+                });
+            }
+        }
+        
+        function closeInstallPrompt() {
+            document.getElementById('pwaInstallPrompt').style.display = 'none';
+        }
+        
+        // Скрываем кнопку если приложение уже установлено
+        window.addEventListener('appinstalled', function() {
+            console.log('[PWA] App installed');
+            document.getElementById('pwaInstallPrompt').style.display = 'none';
+            deferredPrompt = null;
+        });
+
+        // ============================================
+        // PWA - Push уведомления (опционально)
+        // ============================================
+        function requestPushNotification() {
+            if ('Notification' in window && 'serviceWorker' in navigator) {
+                Notification.requestPermission().then(function(permission) {
+                    if (permission === 'granted') {
+                        console.log('[PWA] Notification permission granted');
+                        subscribeToPush();
+                    }
+                });
+            }
+        }
+        
+        function subscribeToPush() {
+            navigator.serviceWorker.ready.then(function(registration) {
+                registration.pushManager.subscribe({
+                    userVisibleOnly: true,
+                    applicationServerKey: urlBase64ToUint8Array('YOUR_PUBLIC_VAPID_KEY')
+                })
+                .then(function(subscription) {
+                    console.log('[PWA] Push subscription:', subscription);
+                    // Здесь можно отправить subscription на сервер
+                })
+                .catch(function(error) {
+                    console.error('[PWA] Push subscription failed:', error);
+                });
+            });
+        }
+        
+        function urlBase64ToUint8Array(base64String) {
+            const padding = '='.repeat((4 - base64String.length % 4) % 4);
+            const base64 = (base64String + padding).replace(/\-/g, '+').replace(/_/g, '/');
+            const rawData = window.atob(base64);
+            const outputArray = new Uint8Array(rawData.length);
+            for (let i = 0; i < rawData.length; ++i) {
+                outputArray[i] = rawData.charCodeAt(i);
+            }
+            return outputArray;
+        }
+
+        // ============================================
+        // PWA - Сетевая доступность
+        // ============================================
+        function updateOnlineStatus() {
+            if (navigator.onLine) {
+                console.log('[PWA] Online');
+                document.body.classList.remove('offline');
+            } else {
+                console.log('[PWA] Offline');
+                document.body.classList.add('offline');
+            }
+        }
+        
+        window.addEventListener('online', updateOnlineStatus);
+        window.addEventListener('offline', updateOnlineStatus);
+        updateOnlineStatus();
+    </script>
+</body>
+</html>

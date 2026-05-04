@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+
+{% block title %}Удаление аккаунта{% endblock %}
+
+{% block content %}
+<div style="max-width: 550px; margin: 0 auto;">
+    <!-- Предупреждение -->
+    <div style="background: #fff3cd; border: 1px solid #ffc107; border-radius: 15px; padding: 20px; margin-bottom: 25px;">
+        <div style="display: flex; align-items: flex-start; gap: 12px;">
+            <span style="font-size: 30px;">⚠️</span>
+            <div>
+                <h3 style="margin: 0 0 8px 0; color: #856404;">Опасная зона!</h3>
+                <p style="margin: 0; color: #856404; font-size: 14px; line-height: 1.5;">
+                    Вы собираетесь удалить свою учетную запись. Это действие нельзя отменить!
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div style="background: white; border-radius: 15px; box-shadow: 0 2px 15px rgba(0,0,0,0.1); overflow: hidden;">
+        <!-- Заголовок -->
+        <div style="background: #e74c3c; padding: 25px; text-align: center; color: white;">
+            <div style="font-size: 50px; margin-bottom: 10px;">🗑️</div>
+            <h2 style="margin: 0;">Удаление аккаунта</h2>
+            <p style="margin: 10px 0 0 0; opacity: 0.9;">@{{ current_user.username }}</p>
+        </div>
+
+        <!-- Что будет удалено -->
+        <div style="padding: 25px;">
+            <h4 style="color: #333; margin-bottom: 15px;">Будет удалено:</h4>
+            
+            <div style="display: grid; gap: 10px; margin-bottom: 25px;">
+                <div style="display: flex; align-items: center; gap: 10px; padding: 10px; background: #fff5f5; border-radius: 8px;">
+                    <span>📝</span>
+                    <span>Все ваши посты</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 10px; padding: 10px; background: #fff5f5; border-radius: 8px;">
+                    <span>💬</span>
+                    <span>Все комментарии</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 10px; padding: 10px; background: #fff5f5; border-radius: 8px;">
+                    <span>❤️</span>
+                    <span>Все лайки</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 10px; padding: 10px; background: #fff5f5; border-radius: 8px;">
+                    <span>👥</span>
+                    <span>Подписки и подписчики</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 10px; padding: 10px; background: #fff5f5; border-radius: 8px;">
+                    <span>🖼️</span>
+                    <span>Аватар и изображения</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 10px; padding: 10px; background: #fff5f5; border-radius: 8px;">
+                    <span>👤</span>
+                    <span>Профиль и данные аккаунта</span>
+                </div>
+            </div>
+
+            <!-- Форма подтверждения -->
+            <form method="POST" onsubmit="return confirmDelete()">
+                <!-- Пароль -->
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #333;">
+                        🔒 Введите пароль для подтверждения
+                    </label>
+                    <input type="password" 
+                           name="password" 
+                           required
+                           placeholder="Ваш текущий пароль"
+                           style="width: 100%; padding: 12px; border: 2px solid #e0e0e0; border-radius: 10px; 
+                                  font-size: 15px; outline: none; transition: border-color 0.3s;"
+                           onfocus="this.style.borderColor='#e74c3c'" 
+                           onblur="this.style.borderColor='#e0e0e0'">
+                </div>
+
+                <!-- Текст подтверждения -->
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #333;">
+                        ✍️ Введите текст для подтверждения
+                    </label>
+                    <p style="margin: 0 0 8px 0; color: #666; font-size: 14px;">
+                        Введите: <strong style="color: #e74c3c; background: #ffe5e5; padding: 2px 6px; border-radius: 4px;">УДАЛИТЬ {{ current_user.username.upper() }}</strong>
+                    </p>
+                    <input type="text" 
+                           name="confirm_text" 
+                           required
+                           placeholder="УДАЛИТЬ {{ current_user.username.upper() }}"
+                           style="width: 100%; padding: 12px; border: 2px solid #e0e0e0; border-radius: 10px; 
+                                  font-size: 15px; outline: none; font-family: monospace; letter-spacing: 1px;
+                                  transition: border-color 0.3s;"
+                           onfocus="this.style.borderColor='#e74c3c'" 
+                           onblur="this.style.borderColor='#e0e0e0'">
+                </div>
+
+                <!-- Кнопки -->
+                <div style="display: flex; gap: 12px;">
+                    <a href="{{ url_for('edit_profile') }}" 
+                       style="flex: 1; padding: 12px; background: #f0f0f0; color: #333; border: none; 
+                              border-radius: 10px; cursor: pointer; font-size: 15px; text-decoration: none; 
+                              text-align: center; transition: background-color 0.2s;"
+                       onmouseover="this.style.background='#e0e0e0'" 
+                       onmouseout="this.style.background='#f0f0f0'">
+                        ✖ Отмена
+                    </a>
+                    <button type="submit" 
+                            style="flex: 1; padding: 12px; background: #e74c3c; color: white; border: none; 
+                                   border-radius: 10px; cursor: pointer; font-size: 15px; font-weight: 600;
+                                   transition: all 0.2s;"
+                            onmouseover="this.style.background='#c0392b'; this.style.transform='scale(1.02)';" 
+                            onmouseout="this.style.background='#e74c3c'; this.style.transform='scale(1)';">
+                        🗑️ Удалить аккаунт
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+function confirmDelete() {
+    var result = confirm('⚠️ ПОСЛЕДНЕЕ ПРЕДУПРЕЖДЕНИЕ!\n\n' +
+                        'Вы уверены, что хотите навсегда удалить свой аккаунт?\n' +
+                        'Все данные будут безвозвратно удалены!\n\n' +
+                        'Нажмите "OK" для удаления или "Отмена" для возврата.');
+    
+    if (!result) {
+        return false;
+    }
+    
+    // Дополнительная проверка
+    var secondConfirm = confirm('❗ ТОЧНО УВЕРЕНЫ?\n\n' +
+                               'Это действие НЕЛЬЗЯ отменить!\n' +
+                               'Все посты, комментарии, лайки и подписки будут удалены.\n\n' +
+                               'Нажмите "OK" для окончательного удаления.');
+    
+    return secondConfirm;
+}
+</script>
+{% endblock %}

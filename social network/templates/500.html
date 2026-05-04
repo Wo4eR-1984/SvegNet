@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Ошибка сервера - 500{% endblock %}
+
+{% block content %}
+<div style="max-width: 500px; margin: 0 auto; text-align: center; padding: 60px 20px;">
+    <div style="font-size: 100px; margin-bottom: 20px;">🔧</div>
+    <h1 style="font-size: 48px; color: #e74c3c; margin: 0 0 10px 0;">500</h1>
+    <h2 style="color: #666; margin: 0 0 20px 0;">Ошибка сервера</h2>
+    <p style="color: #999; font-size: 16px; line-height: 1.5; margin-bottom: 30px;">
+        Произошла внутренняя ошибка сервера.<br>
+        Мы уже работаем над её исправлением.
+    </p>
+    
+    <a href="{{ url_for('index') }}" 
+       style="display: inline-block; padding: 15px 25px; background: #1a73e8; color: white; text-decoration: none; 
+              border-radius: 10px; font-size: 16px; transition: background-color 0.2s;"
+       onmouseover="this.style.background='#1557b0'" 
+       onmouseout="this.style.background='#1a73e8'">
+        🏠 Вернуться на главную
+    </a>
+    
+    <div style="margin-top: 20px;">
+        <button onclick="location.reload()" 
+                style="padding: 10px 20px; background: #f0f0f0; color: #333; border: none; 
+                       border-radius: 8px; cursor: pointer; font-size: 14px; transition: background-color 0.2s;"
+                onmouseover="this.style.background='#e0e0e0'" 
+                onmouseout="this.style.background='#f0f0f0'">
+            🔄 Попробовать снова
+        </button>
+    </div>
+</div>
+{% endblock %}

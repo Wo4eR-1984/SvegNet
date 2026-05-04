@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="edit-profile">
+    <div class="edit-profile-header">
+        <h2>Редактирование профиля</h2>
+        <a href="{{ url_for('profile', username=current_user.username) }}" class="btn-secondary">
+            ← Назад к профилю
+        </a>
+    </div>
+
+    <div class="edit-profile-content">
+        <form action="{{ url_for('edit_profile') }}" method="POST" enctype="multipart/form-data">
+            <div class="avatar-section">
+                <h3>Аватар</h3>
+                <div class="avatar-edit">
+                    <img id="avatarPreview" 
+                         src="{{ url_for('static', filename='avatars/' + current_user.avatar) }}" 
+                         alt="Текущий аватар" class="avatar-large"
+                         onerror="this.src='{{ url_for('static', filename='avatars/default.png') }}'">
+                    <div class="avatar-controls">
+                        <label for="avatarFile" class="btn-secondary">
+                            📷 Выбрать фото
+                        </label>
+                        <input type="file" id="avatarFile" name="avatar" accept="image/*" 
+                               style="display: none;" onchange="previewAvatar()">
+                        <p class="help-text">Поддерживаются форматы: JPG, PNG, GIF, WEBP</p>
+                        <p class="help-text">Максимальный размер: 16 МБ</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bio-section">
+                <h3>О себе</h3>
+                <div class="form-group">
+                    <textarea name="bio" id="bioText" 
+                              placeholder="Расскажите о себе..." 
+                              maxlength="300"
+                              oninput="updateBioCount()">{% if current_user.bio %}{{ current_user.bio }}{% endif %}</textarea>
+                    <div class="char-count">
+                        <span id="bioCount">0</span>/300
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-primary btn-save">
+                    💾 Сохранить изменения
+                </button>
+                <a href="{{ url_for('profile', username=current_user.username) }}" class="btn-secondary">
+                    Отмена
+                </a>
+            </div>
+        </form>
+    </div>
+    <div style="margin-top: 30px; padding-top: 20px; border-top: 2px solid #ffe5e5;">
+    <h4 style="color: #e74c3c; margin-bottom: 10px;">⚠️ Опасная зона</h4>
+    <p style="color: #666; font-size: 14px; margin-bottom: 15px;">
+        После удаления аккаунта восстановить его будет невозможно. Все данные будут удалены безвозвратно.
+    </p>
+    <a href="{{ url_for('delete_account') }}" 
+       style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; 
+              background: #fff5f5; color: #e74c3c; border: 1px solid #e74c3c; border-radius: 8px; 
+              text-decoration: none; font-size: 14px; transition: all 0.2s;"
+       onmouseover="this.style.background='#e74c3c'; this.style.color='white';" 
+       onmouseout="this.style.background='#fff5f5'; this.style.color='#e74c3c';">
+        🗑️ Удалить аккаунт
+    </a>
+</div>
+</div>
+
+<script>
+function previewAvatar() {
+    var file = document.getElementById('avatarFile').files[0];
+    var reader = new FileReader();
+    
+    reader.onload = function(e) {
+        document.getElementById('avatarPreview').src = e.target.result;
+    }
+    
+    if (file) {
+        reader.readAsDataURL(file);
+    }
+}
+
+function updateBioCount() {
+    var bio = document.getElementById('bioText').value;
+    var charCount = bio.length;
+    document.getElementById('bioCount').textContent = charCount;
+    
+    var charCountElement = document.getElementById('bioCount');
+    if (charCount > 250) {
+        charCountElement.style.color = '#ff9800';
+    } else if (charCount > 290) {
+        charCountElement.style.color = '#f44336';
+    } else {
+        charCountElement.style.color = '#666';
+    }
+}
+
+// Инициализация счетчика при загрузке
+document.addEventListener('DOMContentLoaded', function() {
+    updateBioCount();
+});
+</script>
+{% endblock %}

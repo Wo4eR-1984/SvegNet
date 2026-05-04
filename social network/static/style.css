@@ -1,0 +1,2126 @@
+/* ============================================
+   БАЗОВЫЕ СТИЛИ
+   ============================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    line-height: 1.6;
+    background-color: #f0f2f5;
+    color: #333;
+}
+
+/* ============================================
+   НАВИГАЦИЯ
+   ============================================ */
+
+.navbar {
+    background-color: #fff;
+    padding: 1rem 2rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-brand a {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #1a73e8;
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.nav-links a {
+    color: #333;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.nav-links a:hover {
+    color: #1a73e8;
+}
+
+/* Стили для страницы пользователей */
+.users-page {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.users-page h2 {
+    margin-bottom: 1.5rem;
+    color: #333;
+}
+
+.users-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 15px;
+}
+
+.user-card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: transform 0.2s;
+}
+
+.user-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.user-card .avatar-medium {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.user-card .user-info {
+    flex: 1;
+}
+
+.user-card .user-info h3 {
+    margin: 0 0 5px 0;
+}
+
+.user-card .user-info h3 a {
+    color: #1a73e8;
+    text-decoration: none;
+}
+
+.user-card .user-info p {
+    margin: 0 0 5px 0;
+    color: #666;
+    font-size: 14px;
+}
+
+.user-card .user-stats {
+    color: #999;
+    font-size: 13px;
+}
+
+/* Кнопки подписки */
+.btn-follow {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 13px;
+    white-space: nowrap;
+    transition: all 0.2s;
+}
+
+.btn-follow.following {
+    background: #6c757d;
+    color: white;
+}
+
+.btn-follow.following:hover {
+    background: #5a6268;
+}
+
+.btn-follow.not-following {
+    background: #1a73e8;
+    color: white;
+}
+
+.btn-follow.not-following:hover {
+    background: #1557b0;
+}
+
+.btn-self {
+    padding: 8px 16px;
+    background: #e8f0fe;
+    color: #1a73e8;
+    border-radius: 20px;
+    font-size: 13px;
+    white-space: nowrap;
+    text-align: center;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .users-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .user-card {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .user-card .user-info {
+        text-align: center;
+    }
+}
+
+/* ============================================
+   КОНТЕЙНЕР
+   ============================================ */
+
+.container {
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+/* ============================================
+   УВЕДОМЛЕНИЯ
+   ============================================ */
+
+.alert {
+    padding: 1rem;
+    background-color: #d4edda;
+    border: 1px solid #c3e6cb;
+    border-radius: 5px;
+    margin-bottom: 1rem;
+    color: #155724;
+    animation: slideDown 0.3s ease;
+}
+
+/* ============================================
+   КНОПКИ
+   ============================================ */
+
+.btn-primary, .btn-secondary {
+    padding: 0.5rem 1.5rem;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.2s;
+}
+
+.btn-primary {
+    background-color: #1a73e8;
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #1557b0;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(26, 115, 232, 0.3);
+}
+
+.btn-secondary {
+    background-color: #6c757d;
+    color: white;
+}
+
+.btn-secondary:hover {
+    background-color: #5a6268;
+}
+
+/* ============================================
+   ЗАГОЛОВОК ЛЕНТЫ
+   ============================================ */
+
+.feed-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 1.5rem;
+    border-radius: 10px;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.feed-header h2 {
+    margin-bottom: 0.5rem;
+}
+
+.feed-header p {
+    opacity: 0.9;
+}
+
+/* ============================================
+   КНОПКА СОЗДАНИЯ ПОСТА (FAB)
+   ============================================ */
+
+.create-post-trigger {
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.btn-create-post {
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.btn-create-post:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+}
+
+.btn-create-post:active {
+    transform: translateY(0);
+}
+
+.btn-icon {
+    margin-right: 0.5rem;
+}
+
+/* Плавающая кнопка создания поста (FAB) */
+.fab-create-post {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 25px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    font-size: 1rem;
+}
+
+.fab-create-post:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 12px 30px rgba(102, 126, 234, 0.6);
+}
+
+.fab-create-post:active {
+    transform: translateY(-1px) scale(1.02);
+}
+
+.fab-icon {
+    font-size: 1.5rem;
+    animation: bounce 2s infinite;
+}
+
+.fab-text {
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Кнопка "Наверх" */
+.scroll-to-top {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    z-index: 999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    background: white;
+    border: 2px solid #e0e0e0;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    font-size: 1.2rem;
+}
+
+.scroll-to-top:hover {
+    background: #f8f9fa;
+    border-color: #667eea;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* ============================================
+   МОДАЛЬНОЕ ОКНО
+   ============================================ */
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(5px);
+    animation: fadeIn 0.3s ease;
+    overflow: hidden;
+}
+
+.modal-content {
+    background-color: white;
+    margin: 2% auto;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 600px;
+    max-height: 90vh;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    animation: slideDown 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.modal-small {
+    max-width: 400px;
+}
+
+.modal-header {
+    padding: 1.5rem;
+    border-bottom: 1px solid #e0e0e0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+    background: white;
+    border-radius: 15px 15px 0 0;
+}
+
+.modal-header h3 {
+    margin: 0;
+    color: #333;
+    font-size: 1.3rem;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 2rem;
+    color: #999;
+    cursor: pointer;
+    padding: 0;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.2s;
+}
+
+.close-btn:hover {
+    background-color: #f0f0f0;
+    color: #333;
+}
+
+/* Скроллируемая область модального окна */
+.modal-body-scroll {
+    overflow-y: auto;
+    overflow-x: hidden;
+    max-height: calc(90vh - 140px);
+    padding: 0;
+    flex: 1;
+}
+
+.modal-body {
+    padding: 1.5rem;
+}
+
+.modal-footer {
+    padding: 1.5rem;
+    border-top: 1px solid #e0e0e0;
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    flex-shrink: 0;
+    background: white;
+    border-radius: 0 0 15px 15px;
+}
+
+.modal-footer .btn-primary,
+.modal-footer .btn-secondary {
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    white-space: nowrap;
+}
+
+/* Стилизация скроллбара в модальном окне */
+.modal-body-scroll::-webkit-scrollbar {
+    width: 6px;
+}
+
+.modal-body-scroll::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+.modal-body-scroll::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 10px;
+}
+
+.modal-body-scroll::-webkit-scrollbar-thumb:hover {
+    background: #a1a1a1;
+}
+
+/* ============================================
+   ФОРМЫ
+   ============================================ */
+
+.user-info-preview {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.user-info-preview .username {
+    font-weight: 600;
+    color: #333;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1rem;
+}
+
+#postContent {
+    width: 100%;
+    min-height: 120px;
+    max-height: 200px;
+    padding: 1rem;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-family: inherit;
+    resize: vertical;
+    transition: border-color 0.3s;
+    overflow-y: auto;
+}
+
+#postContent:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+#postContent:focus::placeholder {
+    color: #ccc;
+}
+
+#bioText {
+    width: 100%;
+    min-height: 120px;
+    padding: 1rem;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-family: inherit;
+    resize: vertical;
+    transition: border-color 0.3s;
+}
+
+#bioText:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.char-count {
+    text-align: right;
+    color: #666;
+    font-size: 0.85rem;
+    margin-top: 0.5rem;
+}
+
+/* ============================================
+   ЗАГРУЗКА ИЗОБРАЖЕНИЙ
+   ============================================ */
+
+.image-upload-label {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.75rem 1.5rem;
+    background-color: #f8f9fa;
+    border: 2px dashed #ddd;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.image-upload-label:hover {
+    background-color: #e9ecef;
+    border-color: #667eea;
+}
+
+.upload-icon {
+    margin-right: 0.5rem;
+    font-size: 1.2rem;
+}
+
+/* Контейнер предпросмотра изображения */
+#imagePreviewContainer {
+    position: relative;
+    margin-top: 1rem;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 2px solid #e0e0e0;
+    background: #f8f9fa;
+}
+
+.image-preview {
+    width: 100%;
+    max-height: 300px;
+    object-fit: contain;
+    display: block;
+}
+
+.remove-image-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(0, 0, 0, 0.6);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.2s;
+}
+
+.remove-image-btn:hover {
+    background: rgba(255, 0, 0, 0.8);
+    transform: scale(1.1);
+}
+
+/* ============================================
+   ВИДИМОСТЬ ПОСТА
+   ============================================ */
+
+.post-visibility-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.visibility-select {
+    width: 100%;
+    padding: 0.75rem;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-size: 1rem;
+    background: white;
+    cursor: pointer;
+    transition: border-color 0.3s;
+}
+
+.visibility-select:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+/* ============================================
+   АВАТАРЫ
+   ============================================ */
+
+.avatar-large {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid white;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.avatar-medium {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    background-color: #e0e0e0;
+}
+
+.avatar-small {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 0.75rem;
+    background-color: #e0e0e0;
+}
+
+.avatar-container {
+    position: relative;
+    display: inline-block;
+}
+
+.change-avatar-btn {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    background: rgba(0, 0, 0, 0.6);
+    color: white;
+    border: 2px solid white;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.change-avatar-btn:hover {
+    background: rgba(0, 0, 0, 0.8);
+    transform: scale(1.1);
+}
+
+/* Загрузка аватара */
+.avatar-upload-area {
+    text-align: center;
+    padding: 1rem;
+}
+
+.avatar-upload-area img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 1rem;
+    border: 3px solid #e0e0e0;
+}
+
+.avatar-upload-label {
+    display: inline-block;
+    padding: 0.5rem 1.5rem;
+    background-color: #f0f0f0;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.avatar-upload-label:hover {
+    background-color: #e0e0e0;
+}
+
+/* ============================================
+   ПОСТЫ
+   ============================================ */
+
+.post {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 10px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    margin-bottom: 1rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.post:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.post-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.post-author-info {
+    flex: 1;
+}
+
+.username {
+    font-weight: 600;
+    color: #1a73e8;
+    text-decoration: none;
+    margin-right: 0.75rem;
+}
+
+.username:hover {
+    text-decoration: underline;
+}
+
+.post-date {
+    color: #777;
+    font-size: 0.9rem;
+}
+
+.post-content {
+    margin-bottom: 1rem;
+    line-height: 1.5;
+}
+
+.post-content p {
+    font-size: 1.05rem;
+    line-height: 1.6;
+}
+
+.post-image {
+    max-width: 100%;
+    border-radius: 8px;
+    margin-top: 0.75rem;
+}
+
+.post-footer {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid #f0f0f0;
+}
+
+.post-actions {
+    display: flex;
+    gap: 1rem;
+}
+
+/* Контейнер изображения в посте */
+.post-image-container {
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    margin-top: 0.5rem;
+    cursor: pointer;
+}
+
+.post-image-container .post-image {
+    width: 100%;
+    max-height: 500px;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.post-image-container:hover .post-image {
+    transform: scale(1.02);
+}
+
+/* Оверлей с кнопками действий */
+.image-overlay {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: flex;
+    gap: 5px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.post-image-container:hover .image-overlay {
+    opacity: 1;
+}
+
+.image-action-btn {
+    background: rgba(0, 0, 0, 0.6);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-size: 1rem;
+    backdrop-filter: blur(5px);
+    transition: all 0.2s;
+}
+
+.image-action-btn:hover {
+    background: rgba(0, 0, 0, 0.8);
+    transform: scale(1.1);
+}
+
+/* Меню поста */
+.post-menu {
+    position: relative;
+    margin-left: auto;
+}
+
+.post-menu-btn {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: #999;
+    cursor: pointer;
+    padding: 0.25rem 0.5rem;
+    border-radius: 50%;
+    transition: all 0.2s;
+}
+
+.post-menu-btn:hover {
+    background-color: #f0f0f0;
+    color: #333;
+}
+
+.post-menu-dropdown {
+    position: absolute;
+    right: 0;
+    top: 100%;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+    min-width: 180px;
+    z-index: 100;
+    overflow: hidden;
+    animation: slideDown 0.2s ease;
+}
+
+.post-menu-dropdown button {
+    display: block;
+    width: 100%;
+    padding: 0.75rem 1rem;
+    background: none;
+    border: none;
+    text-align: left;
+    cursor: pointer;
+    font-size: 0.95rem;
+    color: #333;
+    transition: background-color 0.2s;
+}
+
+.post-menu-dropdown button:hover {
+    background-color: #f8f9fa;
+}
+
+.post-menu-dropdown button:not(:last-child) {
+    border-bottom: 1px solid #f0f0f0;
+}
+
+/* ============================================
+   КНОПКИ ДЕЙСТВИЙ ПОСТА
+   ============================================ */
+
+.like-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.1rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 5px;
+    transition: background-color 0.2s;
+}
+
+.like-btn:hover {
+    background-color: #f0f2f5;
+}
+
+.like-btn.liked {
+    color: #e74c3c;
+}
+
+.like-btn.disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.like-icon {
+    display: inline-block;
+    transition: transform 0.2s ease;
+}
+
+.comment-toggle-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.1rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    transition: background-color 0.2s;
+}
+
+.comment-toggle-btn:hover {
+    background-color: #f0f2f5;
+}
+
+.comment-toggle-btn.active {
+    color: #1a73e8;
+    background-color: #e8f0fe;
+}
+
+.comment-icon {
+    font-size: 1.1rem;
+}
+
+.comments-count {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.share-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 0.95rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    transition: background-color 0.2s;
+    color: #666;
+}
+
+.share-btn:hover {
+    background-color: #f0f2f5;
+    color: #1a73e8;
+}
+
+.share-icon {
+    font-size: 1.1rem;
+}
+
+.delete-btn {
+    background: none;
+    border: none;
+    color: #999;
+    cursor: pointer;
+    font-size: 1.2rem;
+    padding: 0.5rem;
+    border-radius: 50%;
+    transition: all 0.2s;
+}
+
+.delete-btn:hover {
+    color: #e74c3c;
+    background-color: #ffe5e5;
+    transform: scale(1.1);
+}
+
+.delete-btn:active {
+    transform: scale(0.95);
+}
+
+/* ============================================
+   КОММЕНТАРИИ
+   ============================================ */
+
+.comments-section {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid #f0f0f0;
+    animation: slideDown 0.3s ease;
+}
+
+.comments-title {
+    margin-bottom: 1rem;
+    color: #333;
+    font-size: 1.2rem;
+}
+
+.comments-list {
+    margin-bottom: 1rem;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.comment {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid #f5f5f5;
+    transition: all 0.3s ease;
+}
+
+.comment:last-child {
+    border-bottom: none;
+}
+
+.comment-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.comment-header .avatar-small {
+    width: 30px;
+    height: 30px;
+    margin-right: 0.5rem;
+}
+
+.comment-header .username {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #1a73e8;
+    text-decoration: none;
+    margin-right: 0.5rem;
+}
+
+.comment-date {
+    color: #999;
+    font-size: 0.8rem;
+}
+
+.comment-content {
+    padding-left: 2.5rem;
+}
+
+.comment-content p {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: #333;
+    word-wrap: break-word;
+}
+
+.delete-comment-btn {
+    margin-left: auto;
+    background: none;
+    border: none;
+    color: #999;
+    cursor: pointer;
+    font-size: 0.9rem;
+    padding: 0.25rem;
+    border-radius: 50%;
+    transition: all 0.2s;
+}
+
+.delete-comment-btn:hover {
+    color: #e74c3c;
+    background-color: #ffe5e5;
+}
+
+.no-comments {
+    text-align: center;
+    color: #999;
+    padding: 1rem;
+    font-style: italic;
+}
+
+/* Форма комментария */
+.comment-form {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: 0.5rem 0;
+}
+
+.comment-form .avatar-small {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+}
+
+.comment-input-wrapper {
+    flex: 1;
+    display: flex;
+    align-items: flex-end;
+    gap: 0.5rem;
+    background: #f8f9fa;
+    border: 1px solid #e0e0e0;
+    border-radius: 20px;
+    padding: 0.25rem 0.5rem;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.comment-input-wrapper:focus-within {
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    background: white;
+}
+
+.comment-input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 0.5rem;
+    font-size: 0.9rem;
+    font-family: inherit;
+    resize: none;
+    outline: none;
+    min-height: 20px;
+    max-height: 150px;
+}
+
+.btn-send-comment {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.25rem 0.5rem;
+    font-size: 1.2rem;
+    color: #1a73e8;
+    transition: transform 0.2s;
+}
+
+.btn-send-comment:hover {
+    transform: scale(1.1);
+}
+
+.btn-send-comment:active {
+    transform: scale(0.95);
+}
+
+/* Скроллбар для списка комментариев */
+.comments-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.comments-list::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+.comments-list::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 10px;
+}
+
+.comments-list::-webkit-scrollbar-thumb:hover {
+    background: #a1a1a1;
+}
+
+/* Секция входа для комментирования */
+.login-to-comment {
+    text-align: center;
+    padding: 1.5rem;
+    background: #f8f9fa;
+    border-radius: 10px;
+    margin-top: 1rem;
+}
+
+.login-to-comment p {
+    margin: 0;
+    color: #666;
+}
+
+.login-to-comment a {
+    color: #1a73e8;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.login-to-comment a:hover {
+    text-decoration: underline;
+}
+
+/* ============================================
+   ПРОСМОТРЩИК ИЗОБРАЖЕНИЙ
+   ============================================ */
+
+.image-viewer-modal {
+    display: none;
+    position: fixed;
+    z-index: 10000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.95);
+    animation: fadeIn 0.3s ease;
+}
+
+.image-viewer-content {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.image-viewer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(10px);
+}
+
+.image-viewer-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.viewer-btn {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 0.9rem;
+}
+
+.viewer-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-1px);
+}
+
+.image-viewer-close {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 2.5rem;
+    cursor: pointer;
+    padding: 0 10px;
+    transition: transform 0.2s;
+}
+
+.image-viewer-close:hover {
+    transform: scale(1.1);
+}
+
+.image-viewer-body {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 2rem;
+}
+
+#viewerImage {
+    max-width: 90%;
+    max-height: 80vh;
+    object-fit: contain;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    border-radius: 4px;
+    transition: transform 0.3s ease;
+}
+
+#viewerImage:hover {
+    transform: scale(1.02);
+}
+
+/* Кнопки навигации */
+.viewer-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    border: none;
+    font-size: 3rem;
+    padding: 1rem;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(5px);
+}
+
+.viewer-nav:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-50%) scale(1.1);
+}
+
+.viewer-prev {
+    left: 2rem;
+}
+
+.viewer-next {
+    right: 2rem;
+}
+
+.image-viewer-footer {
+    padding: 1rem 2rem;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(10px);
+    text-align: center;
+}
+
+.image-info {
+    color: #ccc;
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+/* Контекстное меню для изображений */
+.image-context-menu {
+    position: fixed;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    z-index: 11000;
+    min-width: 150px;
+    overflow: hidden;
+}
+
+.image-context-menu button {
+    display: block;
+    width: 100%;
+    padding: 10px 15px;
+    background: none;
+    border: none;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.image-context-menu button:hover {
+    background-color: #f0f0f0;
+}
+
+.image-context-menu button:not(:last-child) {
+    border-bottom: 1px solid #eee;
+}
+
+/* ============================================
+   СТРАНИЦА ОТДЕЛЬНОГО ПОСТА
+   ============================================ */
+
+.single-post-container {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.single-post-navigation {
+    margin-bottom: 1.5rem;
+}
+
+.btn-back {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.5rem 1rem;
+    background: white;
+    border-radius: 8px;
+    color: #1a73e8;
+    text-decoration: none;
+    font-weight: 500;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    transition: all 0.2s;
+}
+
+.btn-back:hover {
+    background: #f8f9fa;
+    transform: translateX(-3px);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+}
+
+.post-single {
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.post-single .post-content {
+    font-size: 1.1rem;
+    line-height: 1.7;
+}
+
+/* ============================================
+   ПРОФИЛЬ
+   ============================================ */
+
+.profile {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    overflow: hidden;
+}
+
+.profile-header {
+    padding: 2rem;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+.avatar-container {
+    margin-right: 1rem;
+}
+.profile-info {
+    flex: 1;
+}
+
+.profile-info h2 {
+    margin-bottom: 0.5rem;
+}
+
+.profile-bio {
+    font-size: 1.1rem;
+    margin: 1rem 0;
+    line-height: 1.5;
+}
+
+.profile-stats {
+    display: flex;
+    gap: 2rem;
+    margin: 1rem 0;
+}
+
+.profile-stats span {
+    font-size: 0.95rem;
+}
+
+.profile-date {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.9rem;
+}
+
+.profile-actions {
+    margin-top: 1.5rem;
+}
+
+.profile-posts {
+    padding: 2rem;
+}
+
+.profile-posts h3 {
+    margin-bottom: 1rem;
+    color: #333;
+}
+
+/* ============================================
+   РЕДАКТИРОВАНИЕ ПРОФИЛЯ
+   ============================================ */
+
+.edit-profile {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.edit-profile-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.edit-profile-header h2 {
+    margin: 0;
+    color: #333;
+}
+
+.edit-profile-content {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    padding: 2rem;
+}
+
+.avatar-section,
+.bio-section {
+    margin-bottom: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.avatar-section h3,
+.bio-section h3 {
+    margin-bottom: 1.5rem;
+    color: #333;
+}
+
+.avatar-edit {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.avatar-controls {
+    flex: 1;
+}
+
+.help-text {
+    color: #999;
+    font-size: 0.9rem;
+    margin: 0.5rem 0 0 0;
+}
+
+.form-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-end;
+}
+
+.btn-save {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 0.75rem 2rem;
+    font-size: 1rem;
+}
+/* ============================================
+   СТРАНИЦА ПОЛЬЗОВАТЕЛЕЙ
+   ============================================ */
+
+.users-page {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.users-page h2 {
+    margin-bottom: 1.5rem;
+    color: #333;
+}
+
+.users-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1rem;
+}
+
+.user-card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 10px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: transform 0.2s;
+}
+
+.user-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.user-info {
+    flex: 1;
+}
+
+.user-info h3 {
+    margin-bottom: 0.5rem;
+}
+
+.user-info h3 a {
+    color: #1a73e8;
+    text-decoration: none;
+}
+
+.user-info p {
+    color: #666;
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+}
+
+.user-stats {
+    color: #777;
+    font-size: 0.85rem;
+}
+
+.follow-form {
+    margin-left: auto;
+}
+
+.btn-small {
+    padding: 0.25rem 1rem;
+    font-size: 0.9rem;
+}
+
+/* ============================================
+   АВТОРИЗАЦИЯ
+   ============================================ */
+
+.auth-form {
+    background: white;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.auth-form h2 {
+    margin-bottom: 1.5rem;
+    color: #333;
+}
+
+/* ============================================
+   ПУСТОЕ СОСТОЯНИЕ
+   ============================================ */
+
+.empty-state {
+    text-align: center;
+    padding: 3rem;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.empty-state p {
+    margin: 1rem 0;
+    color: #666;
+    font-size: 1.1rem;
+}
+
+.empty-state a {
+    color: #1a73e8;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* ============================================
+   УВЕДОМЛЕНИЕ О КОПИРОВАНИИ
+   ============================================ */
+
+.copy-notification {
+    position: fixed;
+    bottom: 100px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: #333;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 25px;
+    font-size: 0.95rem;
+    z-index: 10000;
+    opacity: 0;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    white-space: nowrap;
+}
+
+.copy-notification.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* ============================================
+   АНИМАЦИИ
+   ============================================ */
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(-5px);
+    }
+    60% {
+        transform: translateY(-3px);
+    }
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideOut {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+}
+
+/* ============================================
+   МЕДИА-ЗАПРОСЫ (АДАПТИВНЫЙ ДИЗАЙН)
+   ============================================ */
+
+@media (max-width: 768px) {
+    /* Навигация */
+    .navbar {
+        flex-direction: column;
+        text-align: center;
+        padding: 0.75rem 1rem;
+    }
+    
+    .nav-links {
+        margin-top: 0.75rem;
+        gap: 1rem;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    /* FAB кнопка */
+    .fab-create-post {
+        bottom: 20px;
+        right: 20px;
+        width: 56px;
+        height: 56px;
+        padding: 0;
+        justify-content: center;
+        border-radius: 50%;
+    }
+    
+    .fab-text {
+        display: none;
+    }
+    
+    .fab-icon {
+        font-size: 1.8rem;
+        animation: none;
+    }
+    
+    /* Кнопка наверх */
+    .scroll-to-top {
+        bottom: 20px;
+        left: 20px;
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+    }
+    
+    /* Модальное окно */
+    .modal-content {
+        margin: 0;
+        width: 100%;
+        height: 100%;
+        max-height: 100vh;
+        border-radius: 0;
+        animation: slideUp 0.3s ease;
+    }
+    
+    .modal-header {
+        border-radius: 0;
+        padding: 1rem;
+    }
+    
+    .modal-body-scroll {
+        max-height: calc(100vh - 140px);
+    }
+    
+    .modal-footer {
+        border-radius: 0;
+        padding: 1rem;
+        flex-direction: column;
+    }
+    
+    .modal-footer .btn-primary,
+    .modal-footer .btn-secondary {
+        width: 100%;
+    }
+    
+    .image-preview {
+        max-height: 200px;
+    }
+    
+    /* Профиль */
+    .profile-header {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .avatar-large {
+        margin-right: 0;
+        margin-bottom: 1rem;
+    }
+    
+    .profile-stats {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .avatar-edit {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .form-actions {
+        flex-direction: column;
+    }
+    
+    .form-actions .btn-primary,
+    .form-actions .btn-secondary {
+        width: 100%;
+    }
+    
+    /* Комментарии */
+    .comment-content {
+        padding-left: 2rem;
+    }
+    
+    /* Изображения */
+    .image-overlay {
+        opacity: 1;
+        top: 5px;
+        right: 5px;
+    }
+    
+    .image-action-btn {
+        padding: 6px 10px;
+        font-size: 0.9rem;
+    }
+    
+    /* Просмотрщик изображений */
+    .image-viewer-header {
+        padding: 0.5rem 1rem;
+    }
+    
+    .viewer-btn {
+        padding: 6px 12px;
+        font-size: 0.8rem;
+    }
+    
+    .image-viewer-actions {
+        gap: 5px;
+    }
+    
+    .viewer-nav {
+        font-size: 2rem;
+        padding: 0.5rem;
+    }
+    
+    .viewer-prev {
+        left: 0.5rem;
+    }
+    
+    .viewer-next {
+        right: 0.5rem;
+    }
+    
+    #viewerImage {
+        max-width: 95%;
+    }
+    
+    /* Посты */
+    .post-menu-dropdown {
+        position: fixed;
+        top: auto;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        border-radius: 15px 15px 0 0;
+        min-width: 100%;
+    }
+    
+    .share-btn span:last-child {
+        display: none;
+    }
+    
+    /* Пользователи */
+    .users-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .user-card {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .follow-form {
+        margin-left: 0;
+        margin-top: 1rem;
+    }
+    
+    /* Уведомления */
+    .copy-notification {
+        bottom: 80px;
+        font-size: 0.85rem;
+        padding: 10px 20px;
+    }
+}
+
+/* Планшеты */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .modal-content {
+        margin: 5% auto;
+        max-height: 85vh;
+    }
+    
+    .modal-body-scroll {
+        max-height: calc(85vh - 140px);
+    }
+    
+    .fab-create-post {
+        bottom: 25px;
+        right: 25px;
+    }
+    
+    .users-grid {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    }
+}
+
+/* Стили для поиска пользователей */
+.search-container {
+    position: relative;
+    margin-bottom: 25px;
+}
+
+.search-input-wrapper {
+    position: relative;
+    flex: 1;
+}
+
+.search-input {
+    width: 100%;
+    padding: 12px 15px 12px 45px;
+    border: 2px solid #e0e0e0;
+    border-radius: 25px;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.search-input:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.search-icon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 18px;
+    color: #999;
+}
+
+.search-clear-btn {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    font-size: 20px;
+    color: #999;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.search-clear-btn:hover {
+    color: #333;
+}
+
+.search-btn {
+    padding: 12px 25px;
+    background: #1a73e8;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 16px;
+    white-space: nowrap;
+    transition: background-color 0.3s;
+}
+
+.search-btn:hover {
+    background: #1557b0;
+}
+
+/* Подсказки поиска */
+.search-suggestions {
+    display: none;
+    margin-top: 5px;
+}
+
+.suggestions-list {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+    z-index: 100;
+    overflow: hidden;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.suggestion-item {
+    padding: 10px 15px;
+    cursor: pointer;
+    border-bottom: 1px solid #f0f0f0;
+    transition: background-color 0.2s;
+}
+
+.suggestion-item:hover {
+    background-color: #f8f9fa;
+}
+
+.suggestion-item:last-child {
+    border-bottom: none;
+}
+
+/* Результаты поиска */
+.search-results-info {
+    margin-bottom: 15px;
+    padding: 10px 15px;
+    background: #e8f0fe;
+    border-radius: 10px;
+    color: #1a73e8;
+}
+
+.search-results-info a {
+    color: #666;
+    margin-left: 10px;
+    text-decoration: none;
+}
+
+.search-results-info a:hover {
+    text-decoration: underline;
+}
+
+/* Подсветка найденного текста */
+.highlight {
+    background: #fff3cd;
+    padding: 2px 4px;
+    border-radius: 3px;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .search-form {
+        flex-direction: column;
+    }
+    
+    .search-btn {
+        width: 100%;
+    }
+}

@@ -1,0 +1,768 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="main-content">
+    <div class="feed-header">
+        <h2>Лента новостей</h2>
+        <p>Все публикации пользователей</p>
+    </div>
+
+    {% if current_user.is_authenticated %}
+    <!-- Плавающая кнопка создания поста (всегда видна) -->
+    <button id="fabButton" 
+            onclick="openModal()" 
+            title="Создать новый пост"
+            style="position: fixed; bottom: 30px; right: 30px; z-index: 999; 
+                   width: 60px; height: 60px; border-radius: 50%; 
+                   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+                   color: white; border: none; font-size: 28px; cursor: pointer; 
+                   box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+                   display: flex; align-items: center; justify-content: center;
+                   transition: all 0.3s;">
+        ✍️
+    </button>
+
+    <!-- Модальное окно создания поста -->
+    <div id="createPostModal" 
+         style="display: none; position: fixed; z-index: 1000; left: 0; top: 0; 
+                width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); 
+                overflow-y: auto;">
+        
+        <div style="background-color: white; margin: 50px auto; border-radius: 15px; 
+                    width: 90%; max-width: 550px; box-shadow: 0 20px 60px rgba(0,0,0,0.3);">
+            
+            <!-- Заголовок -->
+            <div style="display: flex; justify-content: space-between; align-items: center; 
+                        padding: 20px; border-bottom: 1px solid #e0e0e0;">
+                <h3 style="margin: 0;">Создать новый пост</h3>
+                <button onclick="closeModal()" 
+                        style="background: none; border: none; font-size: 28px; cursor: pointer; 
+                               color: #999; width: 40px; height: 40px; border-radius: 50%;
+                               display: flex; align-items: center; justify-content: center;"
+                        onmouseover="this.style.background='#f0f0f0'" 
+                        onmouseout="this.style.background='none'">
+                    &times;
+                </button>
+            </div>
+            
+            <!-- Форма -->
+            <form action="{{ url_for('create_post') }}" method="POST" enctype="multipart/form-data" 
+                  style="padding: 20px;">
+                
+                <!-- Информация о пользователе -->
+                <div style="display: flex; align-items: center; margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid #f0f0f0;">
+                    <img src="{{ url_for('static', filename='avatars/' + current_user.avatar) }}" 
+                         alt="Аватар" 
+                         style="width: 40px; height: 40px; border-radius: 50%; margin-right: 10px;"
+                         onerror="this.src='{{ url_for('static', filename='avatars/default.png') }}'">
+                    <span style="font-weight: 600; font-size: 16px;">{{ current_user.username }}</span>
+                </div>
+                
+                <!-- Поле ввода текста -->
+                <div style="margin-bottom: 15px;">
+                    <textarea 
+                        name="content" 
+                        id="postContent"
+                        placeholder="Что у вас нового? Поделитесь своими мыслями..."
+                        required
+                        maxlength="500"
+                        oninput="updateCharCount()"
+                        style="width: 100%; min-height: 120px; padding: 12px; 
+                               border: 2px solid #e0e0e0; border-radius: 10px; 
+                               font-size: 16px; font-family: inherit; resize: vertical;
+                               outline: none; transition: border-color 0.3s;"
+                        onfocus="this.style.borderColor='#667eea'" 
+                        onblur="this.style.borderColor='#e0e0e0'"></textarea>
+                    <div style="text-align: right; color: #666; font-size: 12px; margin-top: 5px;">
+                        <span id="charCount">0</span>/500
+                    </div>
+                </div>
+                
+                <!-- Загрузка изображения -->
+                <div style="margin-bottom: 15px;">
+                    <label for="postImage" 
+                           style="display: inline-flex; align-items: center; padding: 10px 20px; 
+                                  background: #f8f9fa; border: 2px dashed #ddd; border-radius: 10px; 
+                                  cursor: pointer; transition: all 0.3s;"
+                           onmouseover="this.style.borderColor='#667eea'; this.style.background='#e9ecef';"
+                           onmouseout="this.style.borderColor='#ddd'; this.style.background='#f8f9fa';">
+                        <span style="font-size: 20px; margin-right: 8px;">📷</span>
+                        Добавить изображение
+                    </label>
+                    <input type="file" id="postImage" name="image" accept="image/*" 
+                           style="display: none;" onchange="previewImage()">
+                    
+                    <!-- Предпросмотр изображения -->
+                    <div id="imagePreviewContainer" style="display: none; margin-top: 10px; position: relative;">
+                        <img id="imagePreview" src="#" alt="Предпросмотр" 
+                             style="width: 100%; max-height: 300px; object-fit: contain; 
+                                    border-radius: 10px; border: 2px solid #e0e0e0;">
+                        <button type="button" onclick="removeImage()" 
+                                style="position: absolute; top: 10px; right: 10px; 
+                                       background: rgba(0,0,0,0.6); color: white; border: none; 
+                                       border-radius: 50%; width: 30px; height: 30px; cursor: pointer;
+                                       display: flex; align-items: center; justify-content: center;"
+                                onmouseover="this.style.background='rgba(255,0,0,0.8)'"
+                                onmouseout="this.style.background='rgba(0,0,0,0.6)'">
+                            ✕
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Кнопки -->
+                <div style="display: flex; gap: 10px; justify-content: flex-end; padding-top: 15px; border-top: 1px solid #e0e0e0;">
+                    <button type="button" 
+                            onclick="closeModal()"
+                            style="padding: 10px 20px; background: #6c757d; color: white; 
+                                   border: none; border-radius: 8px; cursor: pointer; font-size: 14px;">
+                        Отмена
+                    </button>
+                    <button type="submit" 
+                            style="padding: 10px 25px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+                                   color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 14px;">
+                        📤 Опубликовать
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Посты -->
+    <div class="posts">
+        {% if posts %}
+            {% for post in posts %}
+            <div class="post" style="background: white; padding: 20px; border-radius: 10px; margin-bottom: 15px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+                <!-- Заголовок поста -->
+                <div style="display: flex; align-items: center; margin-bottom: 10px;">
+                    <img src="{{ url_for('static', filename='avatars/' + post.avatar) }}" 
+                         alt="Аватар" 
+                         style="width: 40px; height: 40px; border-radius: 50%; margin-right: 10px; object-fit: cover;"
+                         onerror="this.src='{{ url_for('static', filename='avatars/default.png') }}'">
+                    <div>
+                        <a href="{{ url_for('profile', username=post.username) }}" 
+                           style="font-weight: 600; color: #1a73e8; text-decoration: none;">
+                            {{ post.username }}
+                        </a>
+                        <div style="color: #777; font-size: 12px;">{{ post.created_at }}</div>
+                    </div>
+                </div>
+                
+                <!-- Содержимое поста -->
+                <div style="margin-bottom: 15px; font-size: 16px; line-height: 1.5; word-wrap: break-word;">
+                    {{ post.content }}
+                </div>
+                
+                <!-- Изображение поста -->
+                {% if post.image %}
+                <div style="margin-bottom: 15px; position: relative;">
+                    <img src="{{ url_for('static', filename='uploads/' + post.image) }}" 
+                         alt="Изображение" 
+                         style="max-width: 100%; max-height: 400px; border-radius: 8px; cursor: pointer;"
+                         onclick="openImageViewer('{{ url_for('static', filename='uploads/' + post.image) }}')"
+                         onerror="this.style.display='none'">
+                </div>
+                {% endif %}
+                
+                <!-- Действия -->
+                <div style="display: flex; gap: 20px; padding-top: 10px; border-top: 1px solid #f0f0f0;">
+                    {% if current_user.is_authenticated %}
+                    <button onclick="likePost({{ post.id }}, this)" 
+                            class="like-btn {% if post.is_liked %}liked{% endif %}"
+                            data-post-id="{{ post.id }}"
+                            style="background: none; border: none; cursor: pointer; font-size: 16px; 
+                                   {% if post.is_liked %}color: #e74c3c;{% endif %} padding: 5px 10px; border-radius: 5px;"
+                            onmouseover="this.style.background='#f0f0f0'" 
+                            onmouseout="this.style.background='none'">
+                        ❤️ <span class="likes-count">{{ post.likes_count }}</span>
+                    </button>
+                    {% else %}
+                    <span style="font-size: 16px; opacity: 0.5; padding: 5px 10px;">❤️ {{ post.likes_count }}</span>
+                    {% endif %}
+                    
+                    <button onclick="toggleComments({{ post.id }})"
+                            style="background: none; border: none; cursor: pointer; font-size: 16px; 
+                                   padding: 5px 10px; border-radius: 5px; color: #666;"
+                            onmouseover="this.style.background='#f0f0f0'" 
+                            onmouseout="this.style.background='none'">
+                        💬 <span id="comments-count-{{ post.id }}">0</span>
+                    </button>
+                    
+                    <button onclick="sharePost({{ post.id }})"
+                            style="background: none; border: none; cursor: pointer; font-size: 16px; 
+                                   padding: 5px 10px; border-radius: 5px; color: #666;"
+                            onmouseover="this.style.background='#f0f0f0'" 
+                            onmouseout="this.style.background='none'">
+                        🔗 Поделиться
+                    </button>
+                </div>
+                
+                <!-- Секция комментариев -->
+                <div id="comments-section-{{ post.id }}" style="display: none; margin-top: 10px; padding-top: 10px; border-top: 1px solid #f0f0f0;">
+                    <div id="comments-list-{{ post.id }}" style="margin-bottom: 10px;"></div>
+                    
+                    {% if current_user.is_authenticated %}
+                    <div style="display: flex; gap: 8px; align-items: flex-start;">
+                        <img src="{{ url_for('static', filename='avatars/' + current_user.avatar) }}" 
+                             alt="Аватар" 
+                             style="width: 32px; height: 32px; border-radius: 50%; object-fit: cover;"
+                             onerror="this.src='{{ url_for('static', filename='avatars/default.png') }}'">
+                        <div style="flex: 1; display: flex; gap: 8px;">
+                            <input type="text" 
+                                   id="comment-input-{{ post.id }}" 
+                                   placeholder="Написать комментарий..."
+                                   maxlength="500"
+                                   style="flex: 1; padding: 8px 12px; border: 1px solid #e0e0e0; border-radius: 20px; outline: none;"
+                                   onkeypress="if(event.key==='Enter') addComment({{ post.id }})">
+                            <button onclick="addComment({{ post.id }})"
+                                    style="background: #1a73e8; color: white; border: none; border-radius: 50%; 
+                                           width: 32px; height: 32px; cursor: pointer; font-size: 16px;">
+                                📤
+                            </button>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div style="text-align: center; padding: 40px; background: white; border-radius: 10px;">
+                <p style="font-size: 18px; color: #666;">📝 Пока нет ни одного поста.</p>
+                {% if current_user.is_authenticated %}
+                <p style="color: #888;">Будьте первым, кто опубликует пост!</p>
+                {% else %}
+                <p style="color: #888;">
+                    <a href="{{ url_for('login') }}" style="color: #1a73e8;">Войдите</a> или 
+                    <a href="{{ url_for('register') }}" style="color: #1a73e8;">зарегистрируйтесь</a>
+                </p>
+                {% endif %}
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<script>
+// ============================================
+// МОДАЛЬНОЕ ОКНО
+// ============================================
+
+// Открыть модальное окно
+function openModal() {
+    document.getElementById('createPostModal').style.display = 'block';
+    document.body.style.overflow = 'hidden';
+    setTimeout(function() {
+        document.getElementById('postContent').focus();
+    }, 100);
+}
+
+// Закрыть модальное окно
+function closeModal() {
+    document.getElementById('createPostModal').style.display = 'none';
+    document.body.style.overflow = 'auto';
+    // Очищаем форму
+    document.getElementById('postContent').value = '';
+    document.getElementById('charCount').textContent = '0';
+    removeImage();
+}
+
+// Закрытие при клике вне модального окна
+document.getElementById('createPostModal').addEventListener('click', function(e) {
+    if (e.target === this) {
+        closeModal();
+    }
+});
+
+// Закрытие по Escape
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && document.getElementById('createPostModal').style.display === 'block') {
+        closeModal();
+    }
+});
+
+// ============================================
+// СЧЕТЧИК СИМВОЛОВ
+// ============================================
+function updateCharCount() {
+    var count = document.getElementById('postContent').value.length;
+    var charCount = document.getElementById('charCount');
+    charCount.textContent = count;
+    
+    if (count > 450) {
+        charCount.style.color = '#ff9800';
+    } else if (count > 490) {
+        charCount.style.color = '#f44336';
+    } else {
+        charCount.style.color = '#666';
+    }
+}
+
+// ============================================
+// ПРЕДПРОСМОТР ИЗОБРАЖЕНИЯ
+// ============================================
+function previewImage() {
+    var file = document.getElementById('postImage').files[0];
+    if (!file) return;
+    
+    // Проверка размера (16 MB)
+    if (file.size > 16 * 1024 * 1024) {
+        alert('Размер файла не должен превышать 16 МБ');
+        removeImage();
+        return;
+    }
+    
+    // Проверка типа файла
+    var allowedTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
+    if (!allowedTypes.includes(file.type)) {
+        alert('Поддерживаются только изображения (JPEG, PNG, GIF, WEBP)');
+        removeImage();
+        return;
+    }
+    
+    var reader = new FileReader();
+    reader.onload = function(e) {
+        var preview = document.getElementById('imagePreview');
+        var container = document.getElementById('imagePreviewContainer');
+        
+        preview.src = e.target.result;
+        container.style.display = 'block';
+    };
+    reader.readAsDataURL(file);
+}
+
+// Удалить изображение
+function removeImage() {
+    document.getElementById('postImage').value = '';
+    document.getElementById('imagePreviewContainer').style.display = 'none';
+    document.getElementById('imagePreview').src = '#';
+}
+
+// ============================================
+// ЛАЙКИ
+// ============================================
+function likePost(postId, button) {
+    fetch('/like/' + postId, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' }
+    })
+    .then(function(response) { return response.json(); })
+    .then(function(data) {
+        if (data.status === 'success') {
+            var countSpan = button.querySelector('.likes-count');
+            countSpan.textContent = data.likes_count;
+            
+            if (data.action === 'liked') {
+                button.style.color = '#e74c3c';
+            } else {
+                button.style.color = '';
+            }
+        }
+    })
+    .catch(function(error) {
+        console.error('Error:', error);
+    });
+}
+
+// ============================================
+// КОММЕНТАРИИ - ИСПРАВЛЕННАЯ ВЕРСИЯ
+// ============================================
+
+// Хранилище загруженных комментариев
+var loadedComments = {};
+
+// Переключение видимости комментариев
+function toggleComments(postId) {
+    var section = document.getElementById('comments-section-' + postId);
+    if (!section) {
+        console.error('Comments section not found for post:', postId);
+        return;
+    }
+    
+    if (section.style.display === 'none' || section.style.display === '') {
+        section.style.display = 'block';
+        loadComments(postId);
+    } else {
+        section.style.display = 'none';
+    }
+}
+
+// Загрузка комментариев с сервера
+function loadComments(postId) {
+    console.log('Loading comments for post:', postId);
+    
+    fetch('/post/' + postId + '/comments')
+        .then(function(response) {
+            if (!response.ok) {
+                throw new Error('Network response was not ok: ' + response.status);
+            }
+            return response.json();
+        })
+        .then(function(data) {
+            console.log('Comments data:', data);
+            if (data.status === 'success') {
+                displayComments(postId, data.comments);
+                updateCommentsCount(postId, data.comments.length);
+                loadedComments[postId] = true;
+            } else {
+                console.error('Error in response:', data.message);
+            }
+        })
+        .catch(function(error) {
+            console.error('Error loading comments:', error);
+        });
+}
+
+// Отображение комментариев
+function displayComments(postId, comments) {
+    var list = document.getElementById('comments-list-' + postId);
+    if (!list) {
+        console.error('Comments list not found for post:', postId);
+        return;
+    }
+    
+    list.innerHTML = '';
+    
+    if (!comments || comments.length === 0) {
+        list.innerHTML = '<p style="color: #999; text-align: center; padding: 10px; font-style: italic;">Пока нет комментариев. Будьте первым!</p>';
+        return;
+    }
+    
+    comments.forEach(function(comment) {
+        var div = document.createElement('div');
+        div.id = 'comment-' + comment.id;
+        div.style.cssText = 'padding: 10px 0; border-bottom: 1px solid #f5f5f5;';
+        
+        var deleteButton = '';
+        if (comment.is_owner) {
+            deleteButton = '<button onclick="deleteComment(' + comment.id + ', ' + postId + ')" ' +
+                          'style="background: none; border: none; color: #999; cursor: pointer; font-size: 14px; margin-left: auto;" ' +
+                          'title="Удалить комментарий">✕</button>';
+        }
+        
+        div.innerHTML = 
+            '<div style="display: flex; align-items: center; margin-bottom: 5px;">' +
+                '<img src="/static/avatars/' + comment.avatar + '" ' +
+                     'style="width: 28px; height: 28px; border-radius: 50%; margin-right: 8px; object-fit: cover;" ' +
+                     'onerror="this.src=\'/static/avatars/default.png\'">' +
+                '<a href="/profile/' + comment.username + '" ' +
+                   'style="font-weight: 600; color: #1a73e8; text-decoration: none; font-size: 13px; margin-right: 8px;">' +
+                    comment.username + '</a>' +
+                '<span style="color: #999; font-size: 11px;">' + comment.created_at + '</span>' +
+                deleteButton +
+            '</div>' +
+            '<p style="margin: 0 0 0 36px; font-size: 14px; line-height: 1.4; word-wrap: break-word;">' + 
+                escapeHtml(comment.content) + 
+            '</p>';
+        
+        list.appendChild(div);
+    });
+    
+    // Прокручиваем к последнему комментарию
+    list.scrollTop = list.scrollHeight;
+}
+
+// Добавление комментария
+function addComment(postId) {
+    var input = document.getElementById('comment-input-' + postId);
+    if (!input) {
+        console.error('Comment input not found for post:', postId);
+        return;
+    }
+    
+    var content = input.value.trim();
+    
+    if (!content) {
+        alert('Напишите комментарий');
+        return;
+    }
+    
+    console.log('Adding comment to post:', postId, 'content:', content);
+    
+    fetch('/post/' + postId + '/comment', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ content: content })
+    })
+    .then(function(response) {
+        if (!response.ok) {
+            throw new Error('Network response was not ok: ' + response.status);
+        }
+        return response.json();
+    })
+    .then(function(data) {
+        console.log('Add comment response:', data);
+        if (data.status === 'success') {
+            input.value = '';
+            updateCommentsCount(postId, data.comments_count);
+            // Перезагружаем комментарии
+            loadedComments[postId] = false;
+            loadComments(postId);
+        } else {
+            alert(data.message || 'Ошибка при добавлении комментария');
+        }
+    })
+    .catch(function(error) {
+        console.error('Error adding comment:', error);
+        alert('Ошибка при добавлении комментария');
+    });
+}
+
+// Удаление комментария
+function deleteComment(commentId, postId) {
+    if (!confirm('Удалить комментарий?')) {
+        return;
+    }
+    
+    console.log('Deleting comment:', commentId);
+    
+    fetch('/comment/' + commentId, {
+        method: 'DELETE'
+    })
+    .then(function(response) {
+        if (!response.ok) {
+            throw new Error('Network response was not ok: ' + response.status);
+        }
+        return response.json();
+    })
+    .then(function(data) {
+        console.log('Delete comment response:', data);
+        if (data.status === 'success') {
+            var commentElement = document.getElementById('comment-' + commentId);
+            if (commentElement) {
+                commentElement.style.opacity = '0';
+                commentElement.style.transition = 'opacity 0.3s';
+                setTimeout(function() {
+                    commentElement.remove();
+                    updateCommentsCount(postId, data.comments_count);
+                    
+                    // Если комментариев не осталось
+                    var list = document.getElementById('comments-list-' + postId);
+                    if (list && list.children.length === 0) {
+                        list.innerHTML = '<p style="color: #999; text-align: center; padding: 10px;">Пока нет комментариев</p>';
+                    }
+                }, 300);
+            }
+        } else {
+            alert(data.message || 'Ошибка при удалении');
+        }
+    })
+    .catch(function(error) {
+        console.error('Error deleting comment:', error);
+        alert('Ошибка при удалении комментария');
+    });
+}
+
+// Обновление счетчика комментариев
+function updateCommentsCount(postId, count) {
+    var countElement = document.getElementById('comments-count-' + postId);
+    if (countElement) {
+        countElement.textContent = count;
+        console.log('Updated comments count for post', postId, 'to', count);
+    }
+}
+
+// Экранирование HTML
+function escapeHtml(text) {
+    var div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+}
+
+// Инициализация при загрузке страницы
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('Initializing comments...');
+    
+    // Загружаем счетчики комментариев для всех постов
+    var posts = document.querySelectorAll('[id^="comments-count-"]');
+    console.log('Found posts with comments:', posts.length);
+    
+    posts.forEach(function(element) {
+        var postId = element.id.replace('comments-count-', '');
+        console.log('Loading count for post:', postId);
+        
+        fetch('/post/' + postId + '/comments')
+            .then(function(response) { return response.json(); })
+            .then(function(data) {
+                if (data.status === 'success') {
+                    updateCommentsCount(postId, data.comments.length);
+                }
+            })
+            .catch(function(error) {
+                console.error('Error loading comments count:', error);
+            });
+    });
+});
+
+// ============================================
+// ФУНКЦИЯ "ПОДЕЛИТЬСЯ" - ИСПРАВЛЕННАЯ ВЕРСИЯ
+// ============================================
+
+function sharePost(postId) {
+    console.log('Sharing post:', postId);
+    
+    // Формируем полный URL
+    var url = window.location.origin + '/post/' + postId;
+    
+    // Проверяем поддержку Web Share API (для мобильных устройств)
+    if (navigator.share) {
+        navigator.share({
+            title: 'Поделиться постом',
+            text: 'Посмотрите этот пост в социальной сети',
+            url: url
+        })
+        .then(function() {
+            console.log('Успешно поделились через Web Share API');
+        })
+        .catch(function(error) {
+            console.log('Ошибка Web Share API:', error);
+            copyLinkToClipboard(url);
+        });
+    } else {
+        // Для десктопов - копируем ссылку
+        copyLinkToClipboard(url);
+    }
+}
+
+function copyLinkToClipboard(text) {
+    // Современный способ
+    if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text)
+            .then(function() {
+                showNotification('✅ Ссылка скопирована в буфер обмена!');
+            })
+            .catch(function(err) {
+                console.error('Ошибка копирования:', err);
+                fallbackCopy(text);
+            });
+    } else {
+        // Запасной способ для старых браузеров
+        fallbackCopy(text);
+    }
+}
+
+function fallbackCopy(text) {
+    var textarea = document.createElement('textarea');
+    textarea.value = text;
+    textarea.style.position = 'fixed';
+    textarea.style.top = '0';
+    textarea.style.left = '0';
+    textarea.style.opacity = '0';
+    textarea.style.pointerEvents = 'none';
+    
+    document.body.appendChild(textarea);
+    textarea.focus();
+    textarea.select();
+    
+    try {
+        var successful = document.execCommand('copy');
+        if (successful) {
+            showNotification('✅ Ссылка скопирована!');
+        } else {
+            showNotification('❌ Не удалось скопировать ссылку: ' + text);
+        }
+    } catch (err) {
+        console.error('Ошибка fallback копирования:', err);
+        // Последняя попытка - показать ссылку в prompt
+        prompt('Скопируйте ссылку вручную (Ctrl+C):', text);
+    }
+    
+    document.body.removeChild(textarea);
+}
+
+function showNotification(message) {
+    // Удаляем старые уведомления
+    var oldNotif = document.querySelector('.share-notification');
+    if (oldNotif) {
+        oldNotif.remove();
+    }
+    
+    // Создаем новое уведомление
+    var notification = document.createElement('div');
+    notification.className = 'share-notification';
+    notification.textContent = message;
+    notification.style.cssText = `
+        position: fixed;
+        bottom: 100px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #333;
+        color: white;
+        padding: 12px 24px;
+        border-radius: 25px;
+        font-size: 14px;
+        z-index: 10000;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        white-space: nowrap;
+    `;
+    
+    document.body.appendChild(notification);
+    
+    // Показываем уведомление
+    setTimeout(function() {
+        notification.style.opacity = '1';
+    }, 10);
+    
+    // Скрываем через 3 секунды
+    setTimeout(function() {
+        notification.style.opacity = '0';
+        setTimeout(function() {
+            if (notification.parentNode) {
+                notification.remove();
+            }
+        }, 300);
+    }, 3000);
+}
+
+// ============================================
+// ПРОСМОТР ИЗОБРАЖЕНИЙ
+// ============================================
+function openImageViewer(url) {
+    var viewer = document.createElement('div');
+    viewer.style.cssText = 'position: fixed; top: 0; left: 0; width: 100%; height: 100%; ' +
+                          'background: rgba(0,0,0,0.9); z-index: 10000; display: flex; ' +
+                          'align-items: center; justify-content: center; cursor: pointer;';
+    
+    var img = document.createElement('img');
+    img.src = url;
+    img.style.cssText = 'max-width: 90%; max-height: 90%; object-fit: contain;';
+    
+    viewer.appendChild(img);
+    document.body.appendChild(viewer);
+    
+    viewer.onclick = function() {
+        document.body.removeChild(viewer);
+    };
+    
+    document.addEventListener('keydown', function closeViewer(e) {
+        if (e.key === 'Escape') {
+            document.body.removeChild(viewer);
+            document.removeEventListener('keydown', closeViewer);
+        }
+    });
+}
+
+// ============================================
+// ИНИЦИАЛИЗАЦИЯ
+// ============================================
+document.addEventListener('DOMContentLoaded', function() {
+    // Загружаем счетчики комментариев
+    document.querySelectorAll('.post').forEach(function(post) {
+        var postId = post.querySelector('[id^="comments-count-"]');
+        if (postId) {
+            postId = postId.id.replace('comments-count-', '');
+            fetch('/post/' + postId + '/comments')
+                .then(function(response) { return response.json(); })
+                .then(function(data) {
+                    if (data.status === 'success') {
+                        updateCommentsCount(postId, data.comments.length);
+                    }
+                })
+                .catch(function() {});
+        }
+    });
+});
+</script>
+{% endblock %}

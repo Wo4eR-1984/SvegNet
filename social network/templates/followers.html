@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block title %}Подписчики {{ user.username }}{% endblock %}
+
+{% block content %}
+<div style="max-width: 600px; margin: 0 auto;">
+    <!-- Заголовок -->
+    <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
+        <a href="{{ url_for('profile', username=user.username) }}" 
+           style="display: inline-flex; align-items: center; padding: 8px 16px; 
+                  background: white; border-radius: 8px; color: #1a73e8; text-decoration: none;
+                  box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+            ← К профилю
+        </a>
+    </div>
+    
+    <div style="background: white; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); overflow: hidden;">
+        <!-- Информация о пользователе -->
+        <div style="padding: 20px; border-bottom: 1px solid #f0f0f0; text-align: center;">
+            <h2 style="margin: 0 0 5px 0; color: #333;">
+                👥 Подписчики 
+                <a href="{{ url_for('profile', username=user.username) }}" style="color: #1a73e8; text-decoration: none;">
+                    {{ user.username }}
+                </a>
+            </h2>
+            <p style="margin: 0; color: #666; font-size: 16px;">
+                {{ followers_count }} {{ 'подписчик' if followers_count == 1 else 'подписчика' if followers_count < 5 else 'подписчиков' }}
+            </p>
+        </div>
+        
+        <!-- Список подписчиков -->
+        {% if followers %}
+        <div style="padding: 10px 0;">
+            {% for follower in followers %}
+            <div style="display: flex; align-items: center; padding: 12px 20px; 
+                        border-bottom: 1px solid #f5f5f5; transition: background-color 0.2s;"
+                 onmouseover="this.style.background='#f8f9fa'" 
+                 onmouseout="this.style.background='white'">
+                
+                <!-- Аватар -->
+                <a href="{{ url_for('profile', username=follower.username) }}">
+                    <img src="{{ url_for('static', filename='avatars/' + follower.avatar) }}" 
+                         alt="Аватар" 
+                         style="width: 48px; height: 48px; border-radius: 50%; margin-right: 12px; object-fit: cover;"
+                         onerror="this.src='{{ url_for('static', filename='avatars/default.png') }}'">
+                </a>
+                
+                <!-- Информация -->
+                <div style="flex: 1;">
+                    <a href="{{ url_for('profile', username=follower.username) }}" 
+                       style="font-weight: 600; color: #1a73e8; text-decoration: none; font-size: 15px;">
+                        {{ follower.username }}
+                    </a>
+                    {% if follower.bio %}
+                    <p style="margin: 2px 0 0 0; color: #666; font-size: 13px;">{{ follower.bio[:50] }}</p>
+                    {% endif %}
+                    <div style="font-size: 12px; color: #999; margin-top: 2px;">
+                        Подписался {{ follower.follow_date }}
+                    </div>
+                </div>
+                
+                <!-- Кнопка действия -->
+                {% if current_user.is_authenticated %}
+                    {% if follower.is_me %}
+                    <span style="padding: 6px 16px; background: #e8f0fe; color: #1a73e8; border-radius: 20px; font-size: 13px;">
+                        Это вы
+                    </span>
+                    {% else %}
+                    <form action="{{ url_for('follow', username=follower.username) }}" method="POST">
+                        {% if follower.is_following %}
+                        <button type="submit" 
+                                style="padding: 6px 16px; background: #6c757d; color: white; border: none; 
+                                       border-radius: 20px; cursor: pointer; font-size: 13px; white-space: nowrap;">
+                            ✓ Вы подписаны
+                        </button>
+                        {% else %}
+                        <button type="submit" 
+                                style="padding: 6px 16px; background: #1a73e8; color: white; border: none; 
+                                       border-radius: 20px; cursor: pointer; font-size: 13px; white-space: nowrap;">
+                            + Подписаться
+                        </button>
+                        {% endif %}
+                    </form>
+                    {% endif %}
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div style="text-align: center; padding: 60px 20px;">
+            <div style="font-size: 60px; margin-bottom: 20px;">👤</div>
+            <h3 style="color: #666;">У {{ user.username }} пока нет подписчиков</h3>
+            <p style="color: #999;">Будьте первым подписчиком!</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

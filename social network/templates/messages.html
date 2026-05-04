@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}Сообщения{% endblock %}
+
+{% block content %}
+<div style="max-width: 650px; margin: 0 auto;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h2 style="margin: 0; color: #333;">💬 Сообщения</h2>
+        <a href="{{ url_for('users_list') }}" style="color: #1a73e8; text-decoration: none;">
+            + Новый чат
+        </a>
+    </div>
+    
+    <div id="chatsList">
+        {% if chats %}
+        <div style="background: white; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); overflow: hidden;">
+            {% for chat in chats %}
+            <a href="{{ url_for('chat_with_user', username=chat.username) }}" 
+               class="chat-item"
+               style="display: flex; align-items: center; padding: 15px 20px; text-decoration: none; color: #333;
+                      border-bottom: 1px solid #f0f0f0; transition: background-color 0.2s;"
+               onmouseover="this.style.background='#f8f9fa'" 
+               onmouseout="this.style.background='white'">
+                
+                <div style="position: relative; margin-right: 12px;">
+                    <img src="{{ url_for('static', filename='avatars/' + chat.avatar) }}" 
+                         alt="Аватар" 
+                         style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover;"
+                         onerror="this.src='{{ url_for('static', filename='avatars/default.png') }}'">
+                    {% if chat.unread_count > 0 %}
+                    <span class="unread-badge" style="position: absolute; top: -5px; right: -5px; background: #e74c3c; color: white; 
+                                width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; 
+                                justify-content: center; font-size: 12px; font-weight: bold;">
+                        {{ chat.unread_count }}
+                    </span>
+                    {% endif %}
+                </div>
+                
+                <div style="flex: 1; min-width: 0;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+                        <span style="font-weight: 600; color: #1a73e8;">{{ chat.username }}</span>
+                        <span style="font-size: 12px; color: #999;">{{ chat.last_message_time }}</span>
+                    </div>
+                    <p style="margin: 0; color: #666; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                        {{ chat.last_message }}
+                    </p>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div style="text-align: center; padding: 60px 20px; background: white; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+            <div style="font-size: 60px; margin-bottom: 20px;">📭</div>
+            <h3 style="color: #666;">Нет сообщений</h3>
+            <p style="color: #999;">Начните общение с другими пользователями</p>
+            <a href="{{ url_for('users_list') }}" style="color: #1a73e8; text-decoration: none;">
+                Найти пользователей →
+            </a>
+        </div>
+        {% endif %}
+    </div>
+    
+    <!-- Автообновление счетчиков -->
+    <div id="lastUpdate" style="text-align: center; margin-top: 10px; color: #999; font-size: 12px;"></div>
+</div>
+
+<script>
+// Автообновление списка чатов каждые 5 секунд
+function refreshChatsList() {
+    var lastUpdate = document.getElementById('lastUpdate');
+    if (lastUpdate) {
+        var now = new Date();
+        lastUpdate.textContent = 'Обновлено: ' + now.toLocaleTimeString();
+    }
+}
+
+// Обновление страницы каждые 30 секунд для актуализации счетчиков
+setInterval(function() {
+    location.reload();
+}, 30000);
+
+refreshChatsList();
+</script>
+{% endblock %}

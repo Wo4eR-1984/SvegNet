@@ -1,0 +1,247 @@
+{% extends "base.html" %}
+
+{% block title %}Пользователи{% endblock %}
+
+{% block content %}
+<div style="max-width: 800px; margin: 0 auto;">
+    <!-- Заголовок и поиск -->
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 15px;">
+        <h2 style="margin: 0; color: #333;">👥 Пользователи</h2>
+        
+        <!-- Счетчик -->
+        <span style="color: #666; font-size: 14px;">
+            Найдено: {{ users|length }}
+        </span>
+    </div>
+    
+    <!-- Поисковая строка -->
+    <div style="margin-bottom: 25px;">
+        <form action="{{ url_for('users_list') }}" method="GET" style="display: flex; gap: 10px;">
+            <div style="flex: 1; position: relative;">
+                <span style="position: absolute; left: 15px; top: 50%; transform: translateY(-50%); font-size: 18px;">🔍</span>
+                <input type="text" 
+                       name="q" 
+                       value="{{ search_query }}"
+                       placeholder="Поиск пользователей по имени..."
+                       autocomplete="off"
+                       id="searchInput"
+                       style="width: 100%; padding: 12px 15px 12px 45px; 
+                              border: 2px solid #e0e0e0; border-radius: 25px; 
+                              font-size: 16px; outline: none; transition: border-color 0.3s;"
+                       onfocus="this.style.borderColor='#667eea'" 
+                       onblur="this.style.borderColor='#e0e0e0'"
+                       oninput="handleSearchInput(this.value)">
+                <!-- Кнопка очистки -->
+                {% if search_query %}
+                <button type="button" 
+                        onclick="clearSearch()"
+                        style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%);
+                               background: none; border: none; font-size: 20px; color: #999; cursor: pointer;">
+                    ✕
+                </button>
+                {% endif %}
+            </div>
+            <button type="submit" 
+                    style="padding: 12px 25px; background: #1a73e8; color: white; border: none; 
+                           border-radius: 25px; cursor: pointer; font-size: 16px; white-space: nowrap;">
+                🔍 Искать
+            </button>
+        </form>
+        
+        <!-- Подсказки поиска -->
+        <div id="searchSuggestions" 
+             style="display: none; position: relative; margin-top: 5px;">
+            <div style="position: absolute; top: 0; left: 0; right: 0; 
+                        background: white; border-radius: 10px; box-shadow: 0 5px 20px rgba(0,0,0,0.15); 
+                        z-index: 100; overflow: hidden;"
+                 id="suggestionsList">
+            </div>
+        </div>
+    </div>
+    
+    <!-- Результаты поиска -->
+    {% if search_query %}
+    <div style="margin-bottom: 15px; padding: 10px 15px; background: #e8f0fe; border-radius: 10px;">
+        <p style="margin: 0; color: #1a73e8;">
+            🔍 Результаты поиска: <strong>"{{ search_query }}"</strong>
+            <a href="{{ url_for('users_list') }}" style="color: #666; margin-left: 10px; text-decoration: none;">
+                ✕ Сбросить
+            </a>
+        </p>
+    </div>
+    {% endif %}
+    
+    <!-- Список пользователей -->
+    {% if users %}
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 12px;">
+        {% for user in users %}
+        <div style="background: white; border-radius: 12px; padding: 18px; 
+                    box-shadow: 0 1px 3px rgba(0,0,0,0.08); display: flex; align-items: center; gap: 15px;
+                    transition: all 0.2s; cursor: pointer;"
+             onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 4px 12px rgba(0,0,0,0.12)';" 
+             onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 1px 3px rgba(0,0,0,0.08)';"
+             onclick="window.location='{{ url_for('profile', username=user.username) }}'">
+            
+            <!-- Аватар -->
+            <img src="{{ url_for('static', filename='avatars/' + user.avatar) }}" 
+                 alt="Аватар" 
+                 style="width: 56px; height: 56px; border-radius: 50%; object-fit: cover; flex-shrink: 0;"
+                 onerror="this.src='{{ url_for('static', filename='avatars/default.png') }}'"
+                 onclick="event.stopPropagation(); window.location='{{ url_for('profile', username=user.username) }}'">
+            
+            <!-- Информация -->
+            <div style="flex: 1; min-width: 0;">
+                <h3 style="margin: 0 0 4px 0; font-size: 16px;">
+                    <a href="{{ url_for('profile', username=user.username) }}" 
+                       style="color: #1a73e8; text-decoration: none;"
+                       onclick="event.stopPropagation();">
+                        {{ user.username }}
+                    </a>
+                    {% if search_query and search_query.lower() in user.username.lower() %}
+                    <span style="font-size: 11px; color: #1a73e8; margin-left: 5px;">✓</span>
+                    {% endif %}
+                </h3>
+                {% if user.bio %}
+                <p style="margin: 0 0 4px 0; color: #666; font-size: 13px; 
+                          white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                    {{ user.bio[:60] }}{% if user.bio|length > 60 %}...{% endif %}
+                </p>
+                {% endif %}
+                <div style="display: flex; gap: 15px; font-size: 12px; color: #999;">
+                    <span>👥 {{ user.followers_count }} подписчиков</span>
+                    <span>📅 {{ user.created_at[:10] }}</span>
+                </div>
+            </div>
+            
+            <!-- Кнопка подписки -->
+            {% if current_user.is_authenticated and current_user.id != user.id %}
+            <form action="{{ url_for('follow', username=user.username) }}" method="POST" 
+                  onclick="event.stopPropagation();" style="flex-shrink: 0;">
+                {% if user.is_following %}
+                <button type="submit" 
+                        style="padding: 7px 16px; background: #e8f0fe; color: #1a73e8; border: 1px solid #1a73e8; 
+                               border-radius: 20px; cursor: pointer; font-size: 13px; white-space: nowrap;
+                               transition: all 0.2s;"
+                        onmouseover="this.style.background='#d2e3fc'" 
+                        onmouseout="this.style.background='#e8f0fe'">
+                    ✓ Подписан
+                </button>
+                {% else %}
+                <button type="submit" 
+                        style="padding: 7px 16px; background: #1a73e8; color: white; border: none; 
+                               border-radius: 20px; cursor: pointer; font-size: 13px; white-space: nowrap;
+                               transition: all 0.2s;"
+                        onmouseover="this.style.background='#1557b0'" 
+                        onmouseout="this.style.background='#1a73e8'">
+                    + Подписаться
+                </button>
+                {% endif %}
+            </form>
+            {% elif current_user.is_authenticated and current_user.id == user.id %}
+            <span style="padding: 7px 16px; background: #f0f0f0; color: #666; border-radius: 20px; 
+                         font-size: 13px; white-space: nowrap; flex-shrink: 0;">
+                Это вы
+            </span>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div style="text-align: center; padding: 60px 20px; background: white; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+        {% if search_query %}
+        <div style="font-size: 60px; margin-bottom: 20px;">🔍</div>
+        <h3 style="color: #666;">Ничего не найдено</h3>
+        <p style="color: #999;">По запросу "{{ search_query }}" пользователей не найдено</p>
+        <a href="{{ url_for('users_list') }}" style="color: #1a73e8; text-decoration: none;">
+            ← Показать всех пользователей
+        </a>
+        {% else %}
+        <div style="font-size: 60px; margin-bottom: 20px;">👤</div>
+        <h3 style="color: #666;">Пока нет пользователей</h3>
+        <p style="color: #999;">Зарегистрируйтесь первым!</p>
+        {% endif %}
+    </div>
+    {% endif %}
+</div>
+
+<script>
+// Обработка ввода в поиске
+function handleSearchInput(value) {
+    var suggestionsDiv = document.getElementById('searchSuggestions');
+    var suggestionsList = document.getElementById('suggestionsList');
+    
+    if (value.length < 1) {
+        suggestionsDiv.style.display = 'none';
+        return;
+    }
+    
+    // Запрос к API для автодополнения
+    fetch('/api/users/search?q=' + encodeURIComponent(value))
+        .then(function(response) { return response.json(); })
+        .then(function(data) {
+            if (data.users && data.users.length > 0) {
+                suggestionsList.innerHTML = '';
+                
+                data.users.forEach(function(user) {
+                    var div = document.createElement('div');
+                    div.style.cssText = 'padding: 10px 15px; cursor: pointer; border-bottom: 1px solid #f0f0f0; transition: background-color 0.2s;';
+                    div.innerHTML = '<span style="font-weight: 600; color: #1a73e8;">' + user.username + '</span>';
+                    
+                    div.onmouseover = function() { this.style.background = '#f8f9fa'; };
+                    div.onmouseout = function() { this.style.background = 'white'; };
+                    div.onclick = function() {
+                        window.location = '/profile/' + user.username;
+                    };
+                    
+                    suggestionsList.appendChild(div);
+                });
+                
+                suggestionsDiv.style.display = 'block';
+            } else {
+                suggestionsDiv.style.display = 'none';
+            }
+        })
+        .catch(function(error) {
+            console.error('Error:', error);
+            suggestionsDiv.style.display = 'none';
+        });
+}
+
+// Очистка поиска
+function clearSearch() {
+    document.getElementById('searchInput').value = '';
+    window.location = '{{ url_for("users_list") }}';
+}
+
+// Скрытие подсказок при клике вне
+document.addEventListener('click', function(e) {
+    var suggestions = document.getElementById('searchSuggestions');
+    var searchInput = document.getElementById('searchInput');
+    
+    if (suggestions && searchInput) {
+        if (e.target !== searchInput && !suggestions.contains(e.target)) {
+            suggestions.style.display = 'none';
+        }
+    }
+});
+
+// Обработка Enter в поле поиска
+document.getElementById('searchInput').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+        e.preventDefault();
+        this.form.submit();
+    }
+});
+
+// Фокус на поле поиска при загрузке если есть запрос
+{% if search_query %}
+document.addEventListener('DOMContentLoaded', function() {
+    var input = document.getElementById('searchInput');
+    if (input) {
+        input.focus();
+        input.setSelectionRange(input.value.length, input.value.length);
+    }
+});
+{% endif %}
+</script>
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Страница не найдена - 404{% endblock %}
+
+{% block content %}
+<div style="max-width: 500px; margin: 0 auto; text-align: center; padding: 60px 20px;">
+    <div style="font-size: 100px; margin-bottom: 20px; animation: bounce 1s ease infinite;">🔍</div>
+    <h1 style="font-size: 48px; color: #333; margin: 0 0 10px 0;">404</h1>
+    <h2 style="color: #666; margin: 0 0 20px 0;">Страница не найдена</h2>
+    <p style="color: #999; font-size: 16px; line-height: 1.5; margin-bottom: 30px;">
+        К сожалению, запрашиваемая страница не существует.<br>
+        Возможно, она была удалена или вы ввели неверный адрес.
+    </p>
+    
+    <div style="display: flex; flex-direction: column; gap: 10px;">
+        <a href="{{ url_for('index') }}" 
+           style="display: block; padding: 15px 25px; background: #1a73e8; color: white; text-decoration: none; 
+                  border-radius: 10px; font-size: 16px; transition: background-color 0.2s;"
+           onmouseover="this.style.background='#1557b0'" 
+           onmouseout="this.style.background='#1a73e8'">
+            🏠 Вернуться на главную
+        </a>
+        
+        <a href="{{ url_for('users_list') }}" 
+           style="display: block; padding: 12px 25px; background: white; color: #1a73e8; text-decoration: none; 
+                  border: 1px solid #1a73e8; border-radius: 10px; font-size: 16px; transition: all 0.2s;"
+           onmouseover="this.style.background='#e8f0fe'" 
+           onmouseout="this.style.background='white'">
+            👥 Найти пользователей
+        </a>
+    </div>
+    
+    <div style="margin-top: 30px;">
+        {% if current_user.is_authenticated %}
+        <p style="color: #999;">
+            Вы вошли как <strong style="color: #1a73e8;">{{ current_user.username }}</strong>
+        </p>
+        {% else %}
+        <p style="color: #999;">
+            <a href="{{ url_for('login') }}" style="color: #1a73e8;">Войдите</a> или 
+            <a href="{{ url_for('register') }}" style="color: #1a73e8;">зарегистрируйтесь</a>
+        </p>
+        {% endif %}
+    </div>
+</div>
+
+<style>
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+</style>
+{% endblock %}
